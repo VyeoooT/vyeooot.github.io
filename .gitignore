@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Other files and directories
+.codegraph
+.opencode
+skills
+.stitch
+.stitch.json
+.impeccable
+.agents

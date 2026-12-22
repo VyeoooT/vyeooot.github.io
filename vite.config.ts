@@ -1,8 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
+// Multi-page build so / and /showcase/ work natively on GitHub Pages (linhtv.io.vn)
 export default defineConfig({
   plugins: [react()],
-  base: "/"
+  base: '/',
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        showcase: 'showcase/index.html',
+      },
+    },
+  },
 })
