@@ -1,9 +1,10 @@
 import { useMemo, useRef, useState } from "react"
+import { Link } from "react-router-dom"
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { ArrowRight, ArrowUpRight, FileDown } from "lucide-react"
 import { COPY, HERO_FEATURED_CODES, PROFILE } from "../../data/content"
 import type { ThuyThuProject } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 import { TiltFrame } from "../ui/TiltFrame"
 import { ProjectThumb } from "../ui/ProjectThumb"
 import { getHostLabel } from "../../utils/url"
@@ -39,7 +40,7 @@ export function HeroStage({ locale, projects }: HeroStageProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const active = featured[activeIndex] ?? featured[0]
   const langQuery = locale === "vi" ? "?lang=vi" : ""
-  const showcaseHref = `/showcase/${langQuery}`
+  const showcaseHref = `/showcase${langQuery}`
 
   return (
     <section ref={sectionRef} id="overview" className="px-4 pb-10 pt-20 sm:px-6 sm:pb-14 sm:pt-24 lg:px-8 lg:pb-20 lg:pt-28">
@@ -63,13 +64,13 @@ export function HeroStage({ locale, projects }: HeroStageProps) {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={showcaseHref}
+            <Link
+              to={showcaseHref}
               className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-accent-hover"
             >
               {COPY.hero.primaryCta[locale]}
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </a>
+            </Link>
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
@@ -171,13 +172,13 @@ export function HeroStage({ locale, projects }: HeroStageProps) {
                 })}
               </div>
 
-              <a
-                href={showcaseHref}
+              <Link
+                to={showcaseHref}
                 className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
               >
                 {COPY.hero.viewAll[locale]}
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </a>
+              </Link>
             </div>
             <p className="mx-auto mt-3 max-w-[34ch] text-balance text-center text-[12px] text-[#6E6E73] sm:mx-0 sm:max-w-none sm:text-left">
               {COPY.hero.stageHint[locale]}

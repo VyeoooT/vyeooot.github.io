@@ -3,7 +3,7 @@ import { Archive, Globe } from "lucide-react"
 import { FigmaIcon } from "./BrandIcons"
 import { COPY } from "../../data/content"
 import type { ThuyThuProject } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 import { getHostLabel } from "../../utils/url"
 
 interface ProjectThumbProps {

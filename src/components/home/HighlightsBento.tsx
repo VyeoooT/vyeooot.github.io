@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, Clock } from "lucide-react"
+import { Link } from "react-router-dom"
+import { ArrowRight, ArrowUpRight, Layers } from "lucide-react"
 import { COPY, FREELANCE_HIGHLIGHTS, PROFILE } from "../../data/content"
 import type { ThuyThuProject } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 import { ProjectThumb } from "../ui/ProjectThumb"
 import { CountUpNumber } from "../ui/CountUpNumber"
 
@@ -34,20 +35,20 @@ export function HighlightsBento({ locale, projects }: HighlightsBentoProps) {
           <h2 className="text-[clamp(1.9rem,3.6vw,2.75rem)] font-semibold tracking-[-0.03em] text-ink">
             {COPY.highlights.heading[locale]}
           </h2>
-          <a
-            href={`/showcase/${langQuery}`}
+          <Link
+            to={`/showcase${langQuery}`}
             className="inline-flex items-center gap-1.5 text-[14px] font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
           >
             {COPY.highlights.archiveCta[locale]}
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-          </a>
+          </Link>
         </div>
 
         <div className="space-y-5">
           {/* Row 1: Full-width Thuy Thu 61-project archive */}
           <div data-aos="fade-up">
-            <a
-              href={`/showcase/${langQuery}`}
+            <Link
+              to={`/showcase${langQuery}`}
               className="group grid grid-cols-1 items-center gap-6 overflow-hidden rounded-2xl bg-white p-5 shadow-tile ring-1 ring-black/[0.06] transition-shadow duration-200 hover:shadow-tile-hover sm:p-6 lg:grid-cols-12 lg:gap-8"
             >
               <div className="lg:col-span-5">
@@ -99,7 +100,7 @@ export function HighlightsBento({ locale, projects }: HighlightsBentoProps) {
                   ))}
                 </div>
               </div>
-            </a>
+            </Link>
           </div>
 
           {/* Row 2: Freelance Next.js builds — image on top, content below, compact frame padding */}
@@ -141,11 +142,19 @@ export function HighlightsBento({ locale, projects }: HighlightsBentoProps) {
                       />
                     </a>
                   ) : (
-                    <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-[#EFEFF2] text-[#59595E]">
-                      <Clock className="h-5 w-5" strokeWidth={1.6} />
-                      <span className="mt-1.5 font-mono text-[11px] font-medium">
-                        {locale === "vi" ? "Đang cập nhật link" : "Link pending"}
-                      </span>
+                    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1A1C21] via-[#22252C] to-[#15171B] p-5 text-white">
+                      <div className="flex items-center justify-between text-white/55">
+                        <span className="font-mono text-[11px] tabular-nums">{item.period}</span>
+                        <Layers className="h-4 w-4" strokeWidth={1.6} />
+                      </div>
+                      <div>
+                        <p className="text-[24px] font-semibold tracking-[-0.03em] text-white">
+                          {item.title}
+                        </p>
+                        <p className="mt-1 text-[12px] text-white/65">
+                          {item.stack.slice(0, 3).join(" · ")}
+                        </p>
+                      </div>
                     </div>
                   )}
 
@@ -179,7 +188,7 @@ export function HighlightsBento({ locale, projects }: HighlightsBentoProps) {
                             {item.status[locale]}
                           </a>
                         ) : (
-                          <span className="shrink-0 rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium text-[#59595E]">
+                          <span className="shrink-0 rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium text-[#424245]">
                             {item.status[locale]}
                           </span>
                         )}

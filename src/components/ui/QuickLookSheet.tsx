@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react"
 import { FigmaIcon } from "./BrandIcons"
 import { COPY } from "../../data/content"
 import type { ThuyThuProject } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 import { ProjectThumb } from "./ProjectThumb"
 import { getHostLabel } from "../../utils/url"
 

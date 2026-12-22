@@ -53,7 +53,7 @@ A frontend developer with 3+ years of stated experience delivering high-volume p
   - Alena Energy (`05/2023 – 02/2024`) — WordPress page templates, React/TS lucky draw site, React/TS solar power monitoring app.
   - Project Health Tracking - Freelancer (`01/2023 – 04/2023`) — HTML5/CSS3/JS/Bootstrap/Modal UI, hospital PDF analysis, adapter pattern, database persistence & querying.
   - Azoda Technology (`09/2021 – 01/2023`) — WordPress sales website (cart, users, inventory, promotional emails).
-- **Skills**: HTML5, CSS3, JavaScript, TypeScript; React / React Native, Next.js, Tailwind CSS, shadcn/ui; REST API, Zustand; MySQL, GraphQL, Firebase, Supabase; Git / GitHub, GitLab; plus WordPress / ACF from agency delivery.
+- **Skills**: HTML5, CSS3, JavaScript, TypeScript; React / React Native, Next.js, Tailwind CSS, shadcn/ui; REST API, Zustand; MySQL, GraphQL, Firebase, Supabase; Git / GitHub, GitLab; WordPress / ACF; AI Agents, Plane, Jira, Trello.
 - **Education**: University of Information Technology (UIT) — Information Technology (no dates or GPA displayed).
 - **Agency Archive (`src/docs/projects.xlsx`)**: 61 recorded projects at Thuy Thu Agency — 7 in 2024, 21 in 2025, 33 in 2026 (52 live URLs, 3 demo-only URLs, 1 Figma-only link, 5 no-link entries; 12 template implementations / "Áp mẫu"; 4 homepage-only builds / "Trang chủ"). All 61 entries are displayed publicly, including demo and Figma links where provided.
 - **Portrait & logo**: `src/assets/portrait-640.webp`, `src/assets/portrait-960.webp`, `src/assets/logo.png`.

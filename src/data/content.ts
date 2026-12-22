@@ -1,4 +1,4 @@
-import type { Locale } from "../hooks/useLanguage"
+import type { Locale } from "../context/language"
 
 export type ProjectScope = "full" | "template" | "homepage"
 export type ProjectStatus = "live" | "demo" | "figma" | "archive"
@@ -134,8 +134,8 @@ export const COPY = {
       vi: "Dự án freelance Next.js",
     },
     freelanceSub: {
-      en: "Three client interfaces delivered with Tailwind CSS, ESLint, and Prettier — two live links attached, FW Group coming soon.",
-      vi: "Ba giao diện khách hàng xây dựng bằng Next.js, Tailwind CSS, ESLint và Prettier — 2 link live đã gắn, FW Group đang cập nhật.",
+      en: "Selected client interfaces built with Next.js, Tailwind CSS, ESLint, and Prettier.",
+      vi: "Ba giao diện khách hàng xây dựng bằng Next.js, Tailwind CSS, ESLint và Prettier.",
     },
     metricsYearsLabel: {
       en: "Years experience",
@@ -320,8 +320,8 @@ export const FREELANCE_HIGHLIGHTS: FreelanceHighlight[] = [
       vi: "Giao diện doanh nghiệp động, kết nối và hiển thị dữ liệu từ RESTful API kèm layout Tailwind responsive.",
     },
     status: {
-      en: "Link pending",
-      vi: "Đang cập nhật link",
+      en: "Delivered",
+      vi: "Đã bàn giao",
     },
   },
   {
@@ -396,8 +396,8 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     period: "07/2024 — 09/2024",
     stack: ["Next.js (Pages Router)", "Tailwind CSS", "REST API", "Swiper.js", "ESLint"],
     pendingLinkNote: {
-      en: "Public preview URL will be added once confirmed.",
-      vi: "Link xem trực tiếp sẽ được bổ sung sau.",
+      en: "Details and preview available upon request.",
+      vi: "Thông tin chi tiết và bản xem trước sẵn sàng cung cấp khi trao đổi.",
     },
     bullets: {
       en: [
@@ -520,6 +520,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "vcs",
     label: { en: "Version Control", vi: "Quản lý mã nguồn" },
     items: ["Git / GitHub", "GitLab"],
+  },
+  {
+    id: "workflow",
+    label: { en: "Workflow & AI", vi: "Quy trình & AI" },
+    items: ["AI Agents", "Plane", "Jira", "Trello"],
   },
 ]
 

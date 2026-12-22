@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion"
 import { ArrowUp } from "lucide-react"
 import { COPY } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 import { scrollToHash } from "../../utils/scroll"
 
 interface BackToTopProps {

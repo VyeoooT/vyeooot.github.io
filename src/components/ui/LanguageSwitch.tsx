@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 
 interface LanguageSwitchProps {
   locale: Locale

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { PROFILE } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 
 interface HomeIntroProps {
   locale: Locale
@@ -26,16 +26,19 @@ export function HomeIntro({ locale }: HomeIntroProps) {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
 
-    const t1 = window.setTimeout(() => setPhase("name"), 560)
-    const t2 = window.setTimeout(() => setVisible(false), 1420)
+    const finish = () => {
+      setVisible(false)
+    }
 
-    const skip = () => setVisible(false)
-    window.addEventListener("keydown", skip, { once: true })
+    const t1 = window.setTimeout(() => setPhase("name"), 560)
+    const t2 = window.setTimeout(finish, 1420)
+
+    window.addEventListener("keydown", finish, { once: true })
 
     return () => {
       window.clearTimeout(t1)
       window.clearTimeout(t2)
-      window.removeEventListener("keydown", skip)
+      window.removeEventListener("keydown", finish)
       document.body.style.overflow = prevOverflow
     }
   }, [reduced])

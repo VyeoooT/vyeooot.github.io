@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { ArrowUpRight, FileDown, Menu, X } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { COPY, PROFILE } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 import logo from "../../assets/logo.png"
 import { scrollToHash } from "../../utils/scroll"
 import { LanguageSwitch } from "./LanguageSwitch"
@@ -33,7 +34,7 @@ export function Header({ locale, onLocaleChange, page }: HeaderProps) {
 
   const langQuery = locale === "vi" ? "?lang=vi" : ""
   const homeHref = page === "home" ? "#top" : `/${langQuery}`
-  const showcaseHref = `/showcase/${langQuery}`
+  const showcaseHref = `/showcase${langQuery}`
 
   const navItems =
     page === "home"
@@ -68,38 +69,58 @@ export function Header({ locale, onLocaleChange, page }: HeaderProps) {
 
       <header className="glass-nav fixed inset-x-0 top-0 z-50 h-14">
         <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a
-            href={homeHref}
-            onClick={(e) => handleNavClick(e, homeHref)}
-            aria-label={`${PROFILE.name} — ${COPY.nav.home[locale]}`}
-            className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-ink transition-opacity duration-150 hover:opacity-75"
-          >
-            <img
-              src={logo}
-              alt=""
-              width={28}
-              height={28}
-              className="h-7 w-7 shrink-0 object-contain"
-            />
-            <span>{PROFILE.name}</span>
-          </a>
+          {page === "home" ? (
+            <a
+              href={homeHref}
+              onClick={(e) => handleNavClick(e, homeHref)}
+              aria-label={`${PROFILE.name} — ${COPY.nav.home[locale]}`}
+              className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-ink transition-opacity duration-150 hover:opacity-75"
+            >
+              <img src={logo} alt="" width={28} height={28} className="h-7 w-7 shrink-0 object-contain" />
+              <span>{PROFILE.name}</span>
+            </a>
+          ) : (
+            <Link
+              to={homeHref}
+              aria-label={`${PROFILE.name} — ${COPY.nav.home[locale]}`}
+              className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-ink transition-opacity duration-150 hover:opacity-75"
+            >
+              <img src={logo} alt="" width={28} height={28} className="h-7 w-7 shrink-0 object-contain" />
+              <span>{PROFILE.name}</span>
+            </Link>
+          )}
 
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`inline-flex items-center gap-1 whitespace-nowrap text-[13px] transition-colors duration-150 ${
-                  item.highlight
-                    ? "font-medium text-accent hover:text-accent-hover"
-                    : "text-[#424245] hover:text-ink"
-                }`}
-              >
-                {item.label}
-                {item.highlight && <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />}
-              </a>
-            ))}
+            {navItems.map((item) =>
+              item.href.startsWith("#") ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`inline-flex items-center gap-1 whitespace-nowrap text-[13px] transition-colors duration-150 ${
+                    item.highlight
+                      ? "font-medium text-accent hover:text-accent-hover"
+                      : "text-[#424245] hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                  {item.highlight && <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  className={`inline-flex items-center gap-1 whitespace-nowrap text-[13px] transition-colors duration-150 ${
+                    item.highlight
+                      ? "font-medium text-accent hover:text-accent-hover"
+                      : "text-[#424245] hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                  {item.highlight && <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -138,23 +159,29 @@ export function Header({ locale, onLocaleChange, page }: HeaderProps) {
             className="fixed inset-0 z-40 bg-canvas/95 backdrop-blur-2xl pt-20 px-6 lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col divide-y divide-black/[0.08]">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => {
-                    if (item.href.startsWith("#")) {
-                      handleNavClick(e, item.href, true)
-                    } else {
-                      setMenuOpen(false)
-                    }
-                  }}
-                  className="flex items-center justify-between py-4 text-[18px] font-medium text-ink"
-                >
-                  <span>{item.label}</span>
-                  {item.highlight && <ArrowUpRight className="h-5 w-5 text-accent" />}
-                </a>
-              ))}
+              {navItems.map((item) =>
+                item.href.startsWith("#") ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href, true)}
+                    className="flex items-center justify-between py-4 text-[18px] font-medium text-ink"
+                  >
+                    <span>{item.label}</span>
+                    {item.highlight && <ArrowUpRight className="h-5 w-5 text-accent" />}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between py-4 text-[18px] font-medium text-ink"
+                  >
+                    <span>{item.label}</span>
+                    {item.highlight && <ArrowUpRight className="h-5 w-5 text-accent" />}
+                  </Link>
+                ),
+              )}
             </nav>
             <div className="mt-8">
               <a

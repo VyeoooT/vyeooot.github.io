@@ -1,6 +1,6 @@
 import { GraduationCap } from "lucide-react"
 import { COPY, SKILL_GROUPS } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 
 interface SkillsEducationProps {
   locale: Locale

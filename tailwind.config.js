@@ -2,7 +2,6 @@
 export default {
   content: [
     "./index.html",
-    "./showcase/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {

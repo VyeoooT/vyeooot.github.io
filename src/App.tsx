@@ -1,78 +1,87 @@
-import { useEffect } from "react"
+import { useEffect, useLayoutEffect } from "react"
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import AOS from "aos"
 import "aos/dist/aos.css"
-import SmoothScroll from "smoothscroll-for-websites"
-import rawProjects from "./data/thuyThuProjects.json"
-import type { ThuyThuProject } from "./data/content"
-import { useLanguage } from "./hooks/useLanguage"
-import { Header } from "./components/ui/Header"
-import { Footer } from "./components/ui/Footer"
-import { HomeIntro } from "./components/ui/HomeIntro"
+import { LanguageProvider } from "./context/LanguageContext"
+import { useLanguage } from "./context/language"
+import { HomePage } from "./pages/HomePage"
+import { ShowcasePage } from "./pages/ShowcasePage"
 import { ScrollProgress } from "./components/ui/ScrollProgress"
 import { BackToTop } from "./components/ui/BackToTop"
-import { HeroStage } from "./components/home/HeroStage"
-import { HighlightsBento } from "./components/home/HighlightsBento"
-import { ExperienceInspector } from "./components/home/ExperienceInspector"
-import { SkillsEducation } from "./components/home/SkillsEducation"
-import { ProfileContact } from "./components/home/ProfileContact"
 
-const projects = rawProjects as ThuyThuProject[]
-
-function App() {
-  const { locale, setLocale } = useLanguage()
-
+/**
+ * Stops SmoothScroll's bubbling window listeners when not on Home (data-smoothscroll !== "true")
+ * or when scrolling inside an .overflow-y container, without disturbing React events inside #root.
+ */
+function SmoothScrollRouteGuard() {
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-    AOS.init({
-      duration: 950,
-      easing: "ease-out-cubic",
-      once: true,
-      offset: 60,
-      disable: prefersReduced,
-    })
-
-    if (!prefersReduced) {
-      document.documentElement.dataset.smoothscroll = "true"
-      SmoothScroll({
-        animationTime: 900,
-        stepSize: 80,
-        accelerationDelta: 30,
-        accelerationMax: 2.5,
-        keyboardSupport: true,
-        arrowScroll: 40,
-        pulseAlgorithm: true,
-        pulseScale: 5,
-        pulseNormalize: 1,
-        touchpadSupport: true,
-        fixedBackground: true,
-        excluded: ".overflow-y",
-      })
+    const guard = (event: Event) => {
+      const target = event.target as HTMLElement | null
+      const onHome = document.documentElement.dataset.smoothscroll === "true"
+      const inExcluded = Boolean(target?.closest?.(".overflow-y"))
+      if (!onHome || inExcluded) {
+        event.stopPropagation()
+      }
     }
 
+    document.addEventListener("wheel", guard, { passive: true })
+    document.addEventListener("keydown", guard)
     return () => {
-      delete document.documentElement.dataset.smoothscroll
-      if (typeof SmoothScroll.destroy === "function") {
-        SmoothScroll.destroy()
-      }
+      document.removeEventListener("wheel", guard)
+      document.removeEventListener("keydown", guard)
     }
   }, [])
 
+  return null
+}
+
+function RouteScrollManager() {
+  const { pathname, hash } = useLocation()
+
+  // Pre-position scroll instantly before HomeIntro locks body overflow so the target
+  // section is already framed right underneath when the intro curtain lifts away.
+  useLayoutEffect(() => {
+    if (hash) {
+      const target = document.querySelector<HTMLElement>(hash)
+      if (target) {
+        const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 64)
+        window.scrollTo(0, y)
+        window.requestAnimationFrame(() => AOS.refreshHard())
+        return
+      }
+    }
+    window.scrollTo(0, 0)
+  }, [pathname, hash])
+
+  return null
+}
+
+function AppShell() {
+  const { locale } = useLanguage()
+
   return (
-    <div id="top" className="min-h-screen bg-canvas text-ink">
-      <HomeIntro locale={locale} />
+    <>
+      <SmoothScrollRouteGuard />
+      <RouteScrollManager />
       <ScrollProgress />
-      <Header locale={locale} onLocaleChange={setLocale} page="home" />
-      <main id="main">
-        <HeroStage locale={locale} projects={projects} />
-        <HighlightsBento locale={locale} projects={projects} />
-        <ExperienceInspector locale={locale} />
-        <SkillsEducation locale={locale} />
-        <ProfileContact locale={locale} />
-      </main>
-      <Footer locale={locale} page="home" />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/showcase" element={<ShowcasePage />} />
+        <Route path="/showcase/" element={<ShowcasePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
       <BackToTop locale={locale} />
-    </div>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </LanguageProvider>
   )
 }
 

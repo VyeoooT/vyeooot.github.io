@@ -4,7 +4,7 @@ import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
 import portrait640 from "../../assets/portrait-640.webp"
 import portrait960 from "../../assets/portrait-960.webp"
 import { COPY, PROFILE } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 
 interface ProfileContactProps {
   locale: Locale

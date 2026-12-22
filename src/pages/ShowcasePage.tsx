@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import { Link } from "react-router-dom"
 import AOS from "aos"
-import "aos/dist/aos.css"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import {
   ArrowLeft,
@@ -16,22 +16,20 @@ import {
 import rawProjects from "../data/thuyThuProjects.json"
 import { COPY } from "../data/content"
 import type { ProjectScope, ProjectStatus, ThuyThuProject } from "../data/content"
-import { useLanguage } from "../hooks/useLanguage"
+import { useLanguage } from "../context/language"
 import { Header } from "../components/ui/Header"
 import { Footer } from "../components/ui/Footer"
 import { ShowcaseIntro } from "../components/ui/ShowcaseIntro"
-import { ScrollProgress } from "../components/ui/ScrollProgress"
-import { BackToTop } from "../components/ui/BackToTop"
 import { ProjectThumb } from "../components/ui/ProjectThumb"
 import { QuickLookSheet } from "../components/ui/QuickLookSheet"
 import { FigmaIcon } from "../components/ui/BrandIcons"
 import { getHostLabel } from "../utils/url"
 
 const ALL_PROJECTS = [...(rawProjects as ThuyThuProject[])].sort((a, b) => {
-  if (b.year !== a.year) return b.year - a.year
   const aHas = a.screenshot ? 1 : 0
   const bHas = b.screenshot ? 1 : 0
   if (bHas !== aHas) return bHas - aHas
+  if (b.year !== a.year) return b.year - a.year
   return b.index - a.index
 })
 
@@ -79,8 +77,10 @@ export function ShowcasePage() {
   const [page, setPage] = useState<number>(readInitialPage)
   const [selectedCode, setSelectedCode] = useState<string | null>(null)
 
-  // Initialize AOS with relaxed pacing (SmoothScroll is intentionally NOT used on /showcase/)
+  // Initialize AOS with relaxed pacing (SmoothScroll is guarded off on /showcase)
   useEffect(() => {
+    document.title = "Thuy Thu Agency Showcase (61 Projects) — Truong Vu Linh"
+    delete document.documentElement.dataset.smoothscroll
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     AOS.init({
       duration: 900,
@@ -89,6 +89,7 @@ export function ShowcasePage() {
       offset: 50,
       disable: prefersReduced,
     })
+    AOS.refreshHard()
   }, [])
 
   // Cmd/Ctrl+K shortcut to focus search
@@ -200,18 +201,17 @@ export function ShowcasePage() {
   return (
     <div id="top" className="min-h-screen bg-canvas text-ink">
       <ShowcaseIntro locale={locale} projects={ALL_PROJECTS} />
-      <ScrollProgress />
       <Header locale={locale} onLocaleChange={setLocale} page="showcase" />
 
       <main id="main" className="pb-14 pt-20 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <a
-            href={`/${langQuery}`}
+          <Link
+            to={`/${langQuery}`}
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#59595E] transition-colors duration-150 hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
             {COPY.showcase.backHome[locale]}
-          </a>
+          </Link>
 
           <motion.div
             initial={reduced ? undefined : { opacity: 0.2, y: 14 }}
@@ -617,7 +617,6 @@ export function ShowcasePage() {
       </main>
 
       <Footer locale={locale} page="showcase" />
-      <BackToTop locale={locale} />
 
       <QuickLookSheet
         project={selectedProject}

@@ -1,8 +1,9 @@
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react"
 import { COPY, EXPERIENCE_ENTRIES } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 
 interface ExperienceInspectorProps {
   locale: Locale
@@ -139,13 +140,13 @@ export function ExperienceInspector({ locale }: ExperienceInspectorProps) {
 
                 {active.hasShowcaseLink && (
                   <div className="mt-8 border-t border-black/[0.08] pt-6">
-                    <a
-                      href={`/showcase/${langQuery}`}
+                    <Link
+                      to={`/showcase${langQuery}`}
                       className="inline-flex items-center gap-1.5 text-[14px] font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
                     >
                       {COPY.experience.inspectShowcase[locale]}
                       <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-                    </a>
+                    </Link>
                   </div>
                 )}
               </motion.div>
@@ -227,13 +228,13 @@ export function ExperienceInspector({ locale }: ExperienceInspectorProps) {
                           </a>
                         )}
                         {entry.hasShowcaseLink && (
-                          <a
-                            href={`/showcase/${langQuery}`}
+                          <Link
+                            to={`/showcase${langQuery}`}
                             className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-accent"
                           >
                             {COPY.experience.inspectShowcase[locale]}
                             <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-                          </a>
+                          </Link>
                         )}
                       </div>
                     </motion.div>

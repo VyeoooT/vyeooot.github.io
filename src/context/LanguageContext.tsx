@@ -1,6 +1,7 @@
+import type { ReactNode } from "react"
 import { useCallback, useEffect, useState } from "react"
-
-export type Locale = "en" | "vi"
+import { LanguageContext } from "./language"
+import type { Locale } from "./language"
 
 const STORAGE_KEY = "tvl_locale"
 
@@ -17,7 +18,7 @@ function readInitialLocale(): Locale {
   return "en"
 }
 
-export function useLanguage() {
+export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(readInitialLocale)
 
   useEffect(() => {
@@ -33,10 +34,18 @@ export function useLanguage() {
     setLocaleState(next)
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href)
-      url.searchParams.set("lang", next)
-      window.history.replaceState({}, "", url.toString())
+      if (next === "en") {
+        url.searchParams.delete("lang")
+      } else {
+        url.searchParams.set("lang", next)
+      }
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash)
     }
   }, [])
 
-  return { locale, setLocale }
+  return (
+    <LanguageContext.Provider value={{ locale, setLocale }}>
+      {children}
+    </LanguageContext.Provider>
+  )
 }

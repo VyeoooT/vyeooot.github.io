@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom"
 import { COPY, PROFILE } from "../../data/content"
-import type { Locale } from "../../hooks/useLanguage"
+import type { Locale } from "../../context/language"
 import { scrollToHash } from "../../utils/scroll"
 
 interface FooterProps {
@@ -19,21 +20,25 @@ export function Footer({ locale, page }: FooterProps) {
         </div>
 
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px]">
-          <a href={`/${langQuery}`} className="transition-colors duration-150 hover:text-ink">
+          <Link to={`/${langQuery}`} className="transition-colors duration-150 hover:text-ink">
             {COPY.nav.home[locale]}
-          </a>
-          <a
-            href={page === "showcase" ? "#top" : `/showcase/${langQuery}`}
-            onClick={(e) => {
-              if (page === "showcase") {
+          </Link>
+          {page === "showcase" ? (
+            <a
+              href="#top"
+              onClick={(e) => {
                 e.preventDefault()
                 scrollToHash("#top", 0)
-              }
-            }}
-            className="transition-colors duration-150 hover:text-ink"
-          >
-            {COPY.nav.showcase[locale]}
-          </a>
+              }}
+              className="transition-colors duration-150 hover:text-ink"
+            >
+              {COPY.nav.showcase[locale]}
+            </a>
+          ) : (
+            <Link to={`/showcase${langQuery}`} className="transition-colors duration-150 hover:text-ink">
+              {COPY.nav.showcase[locale]}
+            </Link>
+          )}
           <a
             href={PROFILE.resumeUrl}
             target="_blank"
